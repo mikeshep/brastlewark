@@ -18,7 +18,7 @@ class GnomeCard extends StatelessWidget {
             context,
             PageRouteBuilder(
               pageBuilder: (context, animation, secondaryAnimation) {
-                return GnomeDetailScreen();
+                return GnomeDetailScreen(gnome: gnome);
               },
               transitionsBuilder:
                   (context, animation, secondaryAnimation, child) {
