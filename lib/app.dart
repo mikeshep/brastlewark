@@ -5,10 +5,8 @@ import 'package:brastlewark/core/providers/localization_providers.dart';
 import 'package:brastlewark/core/providers/theme_provider.dart';
 import 'package:brastlewark/core/router/app_router.dart';
 import 'package:brastlewark/core/theme/app_theme.dart';
-import 'package:brastlewark/l10n/app_localizations_delegate.dart';
-import 'package:brastlewark/l10n/l10n.dart';
+import 'package:brastlewark/gen/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 class App extends ConsumerWidget {
@@ -28,12 +26,7 @@ class App extends ConsumerWidget {
       routerConfig: router,
       debugShowCheckedModeBanner: false,
       locale: locale,
-      localizationsDelegates: const [
-        AppLocalizationsDelegate(),
-        GlobalMaterialLocalizations.delegate,
-        GlobalWidgetsLocalizations.delegate,
-        GlobalCupertinoLocalizations.delegate,
-      ],
+      localizationsDelegates: AppLocalizations.localizationsDelegates,
       supportedLocales: AppLocalizations.supportedLocales,
 
       builder: (context, child) {

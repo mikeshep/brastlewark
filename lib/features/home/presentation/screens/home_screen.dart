@@ -89,29 +89,18 @@ class _GnomesScreenState extends ConsumerState<GnomesScreen> {
         onRetry: () => ref.read(gnomesControllerProvider.notifier).retry(),
       ),
       data: (gnomos) {
-        Future.microtask(() {
-          ref.read(gnomesProvider.notifier).setGnomosFromController(gnomos);
-        });
-
-        if (filterState.filteredGnomos.isEmpty && gnomos.isNotEmpty) {
-          return SuccessView(
-            gnomos: gnomos,
-            scrollController: _scrollController,
-            hasActiveFilters: filterState.filters.isActive,
-            onFilterTap: () => showFilterModal(context),
-            onClearFilters: () =>
-                ref.read(gnomesProvider.notifier).resetFilters(),
-          );
-        }
-
         if (filterState.filteredGnomos.isEmpty && gnomos.isEmpty) {
           return EmptyView(
             onFilterTap: () => showFilterModal(context),
           );
         }
 
+        final displayGnomos = filterState.filteredGnomos.isEmpty && gnomos.isNotEmpty
+            ? gnomos
+            : filterState.filteredGnomos;
+
         return SuccessView(
-          gnomos: filterState.filteredGnomos,
+          gnomos: displayGnomos,
           scrollController: _scrollController,
           hasActiveFilters: filterState.filters.isActive,
           onFilterTap: () => showFilterModal(context),

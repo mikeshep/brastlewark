@@ -1,4 +1,6 @@
-class GnomeEntity {
+import 'package:equatable/equatable.dart';
+
+class GnomeEntity extends Equatable {
   final int id;
   final String name;
   final String thumbnail;
@@ -26,13 +28,15 @@ class GnomeEntity {
       'GnomeEntity(id: $id, name: $name, age: $age, professions: $professions)';
 
   @override
-  bool operator ==(Object other) =>
-      identical(this, other) ||
-      other is GnomeEntity &&
-          runtimeType == other.runtimeType &&
-          id == other.id &&
-          name == other.name;
-
-  @override
-  int get hashCode => id.hashCode ^ name.hashCode;
+  List<Object?> get props => [
+    id,
+    name,
+    thumbnail,
+    age,
+    weight,
+    height,
+    hairColor,
+    professions,
+    friends,
+  ];
 }

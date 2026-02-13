@@ -1,8 +1,5 @@
-// Presentation State Management with Riverpod
-
 import 'package:brastlewark/features/home/presentation/controllers/gnome_controller.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:flutter_riverpod/legacy.dart';
 import 'package:brastlewark/features/home/domain/entities/gnome_entity.dart';
 
 // ─────────────────────────────────────────
@@ -23,11 +20,11 @@ class GnomeFilters {
     this.hairColors = const {},
     this.professions = const {},
     this.ageMin = 0,
-    this.ageMax = 500,
-    this.heightMin = 50,
-    this.heightMax = 200,
+    this.ageMax = double.infinity,
+    this.heightMin = 0,
+    this.heightMax = double.infinity,
     this.weightMin = 0,
-    this.weightMax = 100,
+    this.weightMax = double.infinity,
   });
 
   GnomeFilters copyWith({
@@ -55,12 +52,12 @@ class GnomeFilters {
   bool get isActive =>
       hairColors.isNotEmpty ||
       professions.isNotEmpty ||
-      ageMin != 0 ||
-      ageMax != 500 ||
-      heightMin != 50 ||
-      heightMax != 200 ||
-      weightMin != 0 ||
-      weightMax != 100;
+      ageMin > 0 ||
+      ageMax < double.infinity ||
+      heightMin > 0 ||
+      heightMax < double.infinity ||
+      weightMin > 0 ||
+      weightMax < double.infinity;
 }
 
 // ─────────────────────────────────────────
@@ -102,19 +99,13 @@ class FilterOptions {
       );
     }
 
-    // Extract unique hair colors
     final hairColors = <String>{};
-    for (final gnome in gnomos) {
-      hairColors.add(gnome.hairColor);
-    }
-
-    // Extract unique professions
     final professions = <String>{};
     for (final gnome in gnomos) {
+      hairColors.add(gnome.hairColor);
       professions.addAll(gnome.professions);
     }
 
-    // Calculate min/max values
     final ages = gnomos.map((g) => g.age.toDouble()).toList();
     final heights = gnomos.map((g) => g.height).toList();
     final weights = gnomos.map((g) => g.weight).toList();
@@ -133,7 +124,7 @@ class FilterOptions {
 }
 
 // ─────────────────────────────────────────
-// STATE NOTIFIER FOR UI STATE MANAGEMENT
+// STATE
 // ─────────────────────────────────────────
 
 class GnomesState {
@@ -160,87 +151,82 @@ class GnomesState {
   }
 }
 
-class GnomesNotifier extends StateNotifier<GnomesState> {
+// ─────────────────────────────────────────
+// NOTIFIER (modern Riverpod pattern)
+// ─────────────────────────────────────────
+
+class GnomesNotifier extends Notifier<GnomesState> {
   List<GnomeEntity> _allGnomos = [];
 
-  GnomesNotifier() : super(const GnomesState());
+  @override
+  GnomesState build() {
+    ref.listen(gnomesControllerProvider, (_, next) {
+      final gnomos = next.value;
+      if (gnomos != null) {
+        _allGnomos = gnomos;
+        state = _applyAllFilters(_allGnomos, state.searchQuery, state.filters);
+      }
+    });
+    return const GnomesState();
+  }
 
-  /// Update the full gnomos list from controller
   void setGnomosFromController(List<GnomeEntity> gnomos) {
     _allGnomos = gnomos;
-    _applyAllFilters();
+    state = _applyAllFilters(_allGnomos, state.searchQuery, state.filters);
   }
 
-  /// Search gnomos by name
-  /// Flow: UI → Notifier → _applyAllFilters
-  Future<void> searchGnomos(String query) async {
-    state = state.copyWith(searchQuery: query);
-    _applyAllFilters();
+  void searchGnomos(String query) {
+    state = _applyAllFilters(_allGnomos, query, state.filters);
   }
 
-  /// Apply filters to gnomos
-  /// Flow: UI → Notifier → _applyAllFilters
   void applyFilters(GnomeFilters newFilters) {
-    state = state.copyWith(filters: newFilters);
-    _applyAllFilters();
+    state = _applyAllFilters(_allGnomos, state.searchQuery, newFilters);
   }
 
-  /// Reset all filters and search
-  /// Flow: UI → Notifier → _applyAllFilters
   void resetFilters() {
-    state = state.copyWith(
-      filters: const GnomeFilters(),
-      searchQuery: '',
-    );
-    _applyAllFilters();
+    state = _applyAllFilters(_allGnomos, '', const GnomeFilters());
   }
 
-  /// Internal method to apply all filters and search to the gnomos list
-  void _applyAllFilters() {
-    var results = _allGnomos;
+  GnomesState _applyAllFilters(
+    List<GnomeEntity> allGnomos,
+    String searchQuery,
+    GnomeFilters filters,
+  ) {
+    var results = allGnomos;
 
-    // Apply search query
-    if (state.searchQuery.isNotEmpty) {
-      final lowerQuery = state.searchQuery.toLowerCase();
-      results = results.where((gnome) {
-        return gnome.name.toLowerCase().contains(lowerQuery);
-      }).toList();
+    if (searchQuery.isNotEmpty) {
+      final lowerQuery = searchQuery.toLowerCase();
+      results = results
+          .where((g) => g.name.toLowerCase().contains(lowerQuery))
+          .toList();
     }
 
-    // Apply hair color filter
-    if (state.filters.hairColors.isNotEmpty) {
-      results = results.where((gnome) {
-        return state.filters.hairColors.contains(gnome.hairColor);
-      }).toList();
+    if (filters.hairColors.isNotEmpty) {
+      results = results
+          .where((g) => filters.hairColors.contains(g.hairColor))
+          .toList();
     }
 
-    // Apply professions filter
-    if (state.filters.professions.isNotEmpty) {
-      results = results.where((gnome) {
-        return gnome.professions
-            .any((p) => state.filters.professions.contains(p));
-      }).toList();
+    if (filters.professions.isNotEmpty) {
+      results = results
+          .where((g) => g.professions.any((p) => filters.professions.contains(p)))
+          .toList();
     }
 
-    // Apply age range filter
-    results = results.where((gnome) {
-      return gnome.age >= state.filters.ageMin &&
-          gnome.age <= state.filters.ageMax;
+    results = results.where((g) {
+      return g.age >= filters.ageMin &&
+          g.age <= filters.ageMax &&
+          g.height >= filters.heightMin &&
+          g.height <= filters.heightMax &&
+          g.weight >= filters.weightMin &&
+          g.weight <= filters.weightMax;
     }).toList();
 
-    // Apply height range filter
-    results = results.where((gnome) {
-      return gnome.height >= state.filters.heightMin &&
-          gnome.height <= state.filters.heightMax;
-    }).toList();
-
-    // Apply weight range filter
-    results = results.where((gnome) {
-      return gnome.weight >= state.filters.weightMin &&
-          gnome.weight <= state.filters.weightMax;
-    }).toList();
-
-    state = state.copyWith(filteredGnomos: results);
+    return GnomesState(
+      filteredGnomos: results,
+      searchQuery: searchQuery,
+      filters: filters,
+    );
   }
 }
 
@@ -248,17 +234,13 @@ class GnomesNotifier extends StateNotifier<GnomesState> {
 // PROVIDERS
 // ─────────────────────────────────────────
 
-/// Main state provider for gnomes filtering and search
-/// Flow: UI → provider state → GnomesNotifier
-final gnomesProvider = StateNotifierProvider<GnomesNotifier, GnomesState>((ref) {
-  return GnomesNotifier();
-});
+final gnomesProvider = NotifierProvider<GnomesNotifier, GnomesState>(
+  GnomesNotifier.new,
+);
 
-/// Provider for dynamic filter options (hair colors, professions, ranges)
-/// Gets data from the gnomes controller
 final filterOptionsProvider = Provider<FilterOptions>((ref) {
   final gnomesAsync = ref.watch(gnomesControllerProvider);
-  
+
   return gnomesAsync.when(
     data: (gnomos) => FilterOptions.fromGnomes(gnomos),
     loading: () => const FilterOptions(
@@ -271,7 +253,7 @@ final filterOptionsProvider = Provider<FilterOptions>((ref) {
       weightMin: 0,
       weightMax: 100,
     ),
-    error: (_, __) => const FilterOptions(
+    error: (_, _) => const FilterOptions(
       availableHairColors: [],
       availableProfessions: [],
       ageMin: 0,

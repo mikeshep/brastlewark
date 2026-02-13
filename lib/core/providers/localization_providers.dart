@@ -1,16 +1,23 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:brastlewark/core/providers/storage_providers.dart';
-import 'package:brastlewark/l10n/l10n.dart';
+import 'package:brastlewark/gen/l10n/app_localizations.dart';
 
 /// Key for storing selected language code in SharedPreferences
 const _languageCodeKey = 'selected_language_code';
 
+/// Provider for getting the system locale
+final systemLocaleProvider = Provider<Locale>((ref) {
+  final systemLocale = WidgetsBinding.instance.platformDispatcher.locale;
+  return systemLocale;
+});
+
 /// Provider for persisting and retrieving the user's locale preference
-final savedLocaleProvider = Provider<Locale>((ref) {
+final savedLocaleProvider = FutureProvider<Locale>((ref) async {
   final prefs = ref.watch(sharedPreferencesProvider);
   final savedLanguageCode = prefs.getString(_languageCodeKey);
 
+  // Si existe una preferencia guardada, usarla
   if (savedLanguageCode != null &&
       AppLocalizations.supportedLocales.any(
         (l) => l.languageCode == savedLanguageCode,
@@ -18,12 +25,15 @@ final savedLocaleProvider = Provider<Locale>((ref) {
     return Locale(savedLanguageCode);
   }
 
-  // Default to system locale or English if system locale is not supported
-  final systemLocale = WidgetsBinding.instance.platformDispatcher.locale;
-  if (AppLocalizations.isSupported(systemLocale)) {
+  // Usar el idioma del sistema si está soportado
+  final systemLocale = ref.watch(systemLocaleProvider);
+  if (AppLocalizations.supportedLocales.any(
+    (l) => l.languageCode == systemLocale.languageCode,
+  )) {
     return systemLocale;
   }
 
+  // Por defecto, Inglés
   return const Locale('en');
 });
 
@@ -39,12 +49,34 @@ class PersistentLocaleNotifier extends Notifier<Locale> {
 
   @override
   Locale build() {
-    return ref.watch(savedLocaleProvider);
+    // Obtener la preferencia guardada o el idioma del sistema
+    final prefs = ref.read(sharedPreferencesProvider);
+    final savedLanguageCode = prefs.getString(_languageCodeKey);
+
+    if (savedLanguageCode != null &&
+        AppLocalizations.supportedLocales.any(
+          (l) => l.languageCode == savedLanguageCode,
+        )) {
+      return Locale(savedLanguageCode);
+    }
+
+    // Usar el idioma del sistema si está soportado
+    final systemLocale = WidgetsBinding.instance.platformDispatcher.locale;
+    if (AppLocalizations.supportedLocales.any(
+      (l) => l.languageCode == systemLocale.languageCode,
+    )) {
+      return systemLocale;
+    }
+
+    // Por defecto, Inglés
+    return const Locale('en');
   }
 
   /// Set a new locale and persist the choice
   Future<void> setLocale(Locale locale) async {
-    if (AppLocalizations.isSupported(locale)) {
+    if (AppLocalizations.supportedLocales.any(
+      (l) => l.languageCode == locale.languageCode,
+    )) {
       final prefs = ref.read(sharedPreferencesProvider);
       await prefs.setString(_languageCodeKey, locale.languageCode);
       state = locale;
@@ -55,9 +87,11 @@ class PersistentLocaleNotifier extends Notifier<Locale> {
   Future<void> resetToSystemLocale() async {
     final prefs = ref.read(sharedPreferencesProvider);
     await prefs.remove(_languageCodeKey);
+    
     final systemLocale = WidgetsBinding.instance.platformDispatcher.locale;
-
-    if (AppLocalizations.isSupported(systemLocale)) {
+    if (AppLocalizations.supportedLocales.any(
+      (l) => l.languageCode == systemLocale.languageCode,
+    )) {
       state = systemLocale;
     } else {
       state = const Locale('en');

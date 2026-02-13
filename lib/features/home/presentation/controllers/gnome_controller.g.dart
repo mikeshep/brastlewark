@@ -8,18 +8,12 @@ part of 'gnome_controller.dart';
 
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // ignore_for_file: type=lint, type=warning
-/// Controller responsible for managing gnome data fetching
-/// Implements the flow: UI → Controller → UseCase → Repository → DataSource → API
 
 @ProviderFor(GnomesController)
 const gnomesControllerProvider = GnomesControllerProvider._();
 
-/// Controller responsible for managing gnome data fetching
-/// Implements the flow: UI → Controller → UseCase → Repository → DataSource → API
 final class GnomesControllerProvider
     extends $AsyncNotifierProvider<GnomesController, List<GnomeEntity>> {
-  /// Controller responsible for managing gnome data fetching
-  /// Implements the flow: UI → Controller → UseCase → Repository → DataSource → API
   const GnomesControllerProvider._()
     : super(
         from: null,
@@ -39,10 +33,7 @@ final class GnomesControllerProvider
   GnomesController create() => GnomesController();
 }
 
-String _$gnomesControllerHash() => r'652ee7a3f3ce695d521615b3a6e9ec5e76faa002';
-
-/// Controller responsible for managing gnome data fetching
-/// Implements the flow: UI → Controller → UseCase → Repository → DataSource → API
+String _$gnomesControllerHash() => r'0f798edba58058c09a385bd7487fc1bfaa67249c';
 
 abstract class _$GnomesController extends $AsyncNotifier<List<GnomeEntity>> {
   FutureOr<List<GnomeEntity>> build();

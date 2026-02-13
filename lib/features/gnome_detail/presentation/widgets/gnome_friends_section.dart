@@ -1,9 +1,10 @@
-import 'package:brastlewark/features/gnome_detail/presentation/screens/gnome_detail_screen.dart';
+import 'package:brastlewark/core/constants/app_constants.dart';
 import 'package:brastlewark/features/gnome_detail/presentation/widgets/friend_card_widget.dart';
 import 'package:brastlewark/features/home/domain/entities/gnome_entity.dart';
 import 'package:brastlewark/features/home/presentation/controllers/gnome_controller.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 
 class GnomeFriendsSection extends ConsumerWidget {
   const GnomeFriendsSection({
@@ -59,7 +60,10 @@ class GnomeFriendsSection extends ConsumerWidget {
             friendName: friendName,
             friendGnome: friendGnome,
             onTap: friendGnome != null
-                ? () => _navigateToFriendDetail(context, friendGnome)
+                ? () => context.push(
+                    AppConstants.gnomeDetailRoute,
+                    extra: friendGnome,
+                  )
                 : null,
           );
         }).toList(),
@@ -75,26 +79,5 @@ class GnomeFriendsSection extends ConsumerWidget {
     } catch (e) {
       return null;
     }
-  }
-
-  void _navigateToFriendDetail(BuildContext context, GnomeEntity friend) {
-    Navigator.push(
-      context,
-      PageRouteBuilder(
-        pageBuilder: (context, animation, secondaryAnimation) {
-          return GnomeDetailScreen(gnome: friend);
-        },
-        transitionsBuilder: (context, animation, secondaryAnimation, child) {
-          return FadeTransition(
-            opacity: animation,
-            child: ScaleTransition(
-              scale: Tween<double>(begin: 0.9, end: 1.0).animate(animation),
-              child: child,
-            ),
-          );
-        },
-        transitionDuration: const Duration(milliseconds: 400),
-      ),
-    );
   }
 }

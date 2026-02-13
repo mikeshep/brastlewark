@@ -1,4 +1,6 @@
 import 'package:brastlewark/core/constants/app_constants.dart';
+import 'package:brastlewark/features/gnome_detail/presentation/screens/gnome_detail_screen.dart';
+import 'package:brastlewark/features/home/domain/entities/gnome_entity.dart';
 import 'package:brastlewark/features/settings/presentation/screens/settings_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -43,6 +45,30 @@ final routerProvider = Provider<GoRouter>((ref) {
                 path: AppConstants.homeRoute,
                 name: 'home',
                 builder: (context, state) => const GnomesScreen(),
+                routes: [
+                  GoRoute(
+                    path: 'detail',
+                    name: 'gnomeDetail',
+                    pageBuilder: (context, state) {
+                      final gnome = state.extra! as GnomeEntity;
+                      return CustomTransitionPage(
+                        child: GnomeDetailScreen(gnome: gnome),
+                        transitionsBuilder:
+                            (context, animation, secondaryAnimation, child) {
+                          return FadeTransition(
+                            opacity: animation,
+                            child: ScaleTransition(
+                              scale: Tween<double>(begin: 0.9, end: 1.0)
+                                  .animate(animation),
+                              child: child,
+                            ),
+                          );
+                        },
+                        transitionDuration: const Duration(milliseconds: 400),
+                      );
+                    },
+                  ),
+                ],
               ),
             ],
           ),

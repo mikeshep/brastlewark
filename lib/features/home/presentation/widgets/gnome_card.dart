@@ -1,7 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:cached_network_image/cached_network_image.dart';
+import 'package:go_router/go_router.dart';
+import 'package:brastlewark/core/constants/app_constants.dart';
 import 'package:brastlewark/features/home/domain/entities/gnome_entity.dart';
-import 'package:brastlewark/features/gnome_detail/presentation/screens/gnome_detail_screen.dart';
 
 class GnomeCard extends StatelessWidget {
   final GnomeEntity gnome;
@@ -13,28 +14,7 @@ class GnomeCard extends StatelessWidget {
     return Card(
       margin: const EdgeInsets.symmetric(vertical: 6),
       child: InkWell(
-        onTap: () {
-          Navigator.push(
-            context,
-            PageRouteBuilder(
-              pageBuilder: (context, animation, secondaryAnimation) {
-                return GnomeDetailScreen(gnome: gnome);
-              },
-              transitionsBuilder:
-                  (context, animation, secondaryAnimation, child) {
-                return FadeTransition(
-                  opacity: animation,
-                  child: ScaleTransition(
-                    scale: Tween<double>(begin: 0.9, end: 1.0)
-                        .animate(animation),
-                    child: child,
-                  ),
-                );
-              },
-              transitionDuration: const Duration(milliseconds: 400),
-            ),
-          );
-        },
+        onTap: () => context.push(AppConstants.gnomeDetailRoute, extra: gnome),
         child: Padding(
           padding: const EdgeInsets.all(12),
           child: Row(
