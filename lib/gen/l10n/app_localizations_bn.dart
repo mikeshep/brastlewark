@@ -73,4 +73,13 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get error => 'Error';
+
+  @override
+  String get darkMode => 'Dark Mode';
+
+  @override
+  String get lightMode => 'Light Mode';
+
+  @override
+  String get systemMode => 'System Mode';
 }

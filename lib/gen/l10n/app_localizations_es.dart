@@ -73,4 +73,13 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get error => 'Error';
+
+  @override
+  String get darkMode => 'Modo Oscuro';
+
+  @override
+  String get lightMode => 'Modo Claro';
+
+  @override
+  String get systemMode => 'Modo Sistema';
 }

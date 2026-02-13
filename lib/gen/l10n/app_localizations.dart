@@ -237,6 +237,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Error'**
   String get error;
+
+  /// Label for the dark mode option
+  ///
+  /// In en, this message translates to:
+  /// **'Dark Mode'**
+  String get darkMode;
+
+  /// Label for the light mode option
+  ///
+  /// In en, this message translates to:
+  /// **'Light Mode'**
+  String get lightMode;
+
+  /// Label for the system mode option
+  ///
+  /// In en, this message translates to:
+  /// **'System Mode'**
+  String get systemMode;
 }
 
 class _AppLocalizationsDelegate

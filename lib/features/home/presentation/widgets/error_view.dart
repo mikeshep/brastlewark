@@ -30,7 +30,7 @@ class ErrorView extends StatelessWidget {
             ),
             const SizedBox(height: 8),
             Text(
-              error,
+              'Vuelve a intentarlo más tarde',
               textAlign: TextAlign.center,
               style: TextStyle(
                 color: Theme.of(context).textTheme.bodyMedium?.color?.withValues(alpha: 0.7),

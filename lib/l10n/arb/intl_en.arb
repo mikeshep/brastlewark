@@ -87,5 +87,17 @@
   "error": "Error",
   "@error": {
     "description": "Label for error messages"
+  },
+  "darkMode": "Dark Mode",
+  "@darkMode": {
+    "description": "Label for the dark mode option"
+  },
+  "lightMode": "Light Mode",
+  "@lightMode": {
+    "description": "Label for the light mode option"
+  },
+  "systemMode": "System Mode",
+  "@systemMode": {
+    "description": "Label for the system mode option"
   }
 }

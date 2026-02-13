@@ -21,6 +21,9 @@
   "noResults": "Keine Zwerge gefunden",
   "retry": "Erneut versuchen",
   "loading": "Lädt...",
-  "error": "Fehler"
+  "error": "Fehler",
+  "darkMode": "Dunkelmodus",
+  "lightMode": "Hellmodus",
+  "systemMode": "Systemmodus"
 }
 

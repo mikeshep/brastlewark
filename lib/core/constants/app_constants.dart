@@ -6,4 +6,7 @@ class AppConstants {
   static const String initialRoute = '/';
   static const String homeRoute = '/home';
   static const String settingsRoute = '/settings';
+
+  // App constants
+  static const String appName = 'Brastlewark';
 }

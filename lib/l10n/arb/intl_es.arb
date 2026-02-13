@@ -21,6 +21,9 @@
   "noResults": "No se encontraron gnomos",
   "retry": "Reintentar",
   "loading": "Cargando...",
-  "error": "Error"
+  "error": "Error",
+  "darkMode": "Modo Oscuro",
+  "lightMode": "Modo Claro",
+  "systemMode": "Modo Sistema"
 }
 
