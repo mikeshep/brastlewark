@@ -1,210 +1,212 @@
-
-
-# Historias de Usuario y Requisitos
+# User Stories and Requirements
 
 ---
 
-## EPIC 0 — Inicialización y Skeleton del Proyecto
+## EPIC 0 — Project Initialization & Skeleton
 
-### Historia 0.1 — Crear estructura base
+### Story 0.1 — Create Base Structure
 
-**Como** desarrollador  
-**Quiero** tener el skeleton del proyecto con carpetas, dependencias y arquitectura inicial  
-**Para** poder empezar a implementar las funcionalidades sin fricciones
+**As a** developer
 
-#### Requisitos relacionados
+**I want to** have a project skeleton with predefined folders, dependencies, and initial architecture
 
-* **NFR:** Arquitectura — Separación en capas
-* **NFR:** Escalabilidad — Feature-first
+**In order to** start implementing features without friction.
 
-#### Tareas
+#### Related Requirements
 
-* [ ] Configurar proyecto Flutter/Riverpod
-* [ ] Definir carpetas: `models`, `entities`, `repository`, `usecases`, `screens`, `widgets`, `providers`
-* [ ] Configurar dependencias básicas: `GoRouter`, `Riverpod`, `cached_network_image`
+* **NFR:** Architecture — Layer separation.
+* **NFR:** Scalability — Feature-first approach.
 
----
+#### Tasks
 
-## EPIC 1 — Navegación
-
-### Historia 1.1 — Configurar rutas
-
-**Como** usuario
-**Quiero** navegar entre lista de gnomos y detalle
-**Para** explorar la información completa de cada gnome
-
-#### Requisitos relacionados
-
-* FR3 — Permitir navegación a detalle
-* **NFR:** Responsividad — Transiciones suaves
-
-#### Tareas
-
-* [ ] Configurar `GoRouter`
-* [ ] Rutas: `/` lista, `/gnome/:id`
+* [ ] Initialize Flutter/Riverpod project.
+* [ ] Define folder structure: `models`, `entities`, `repositories`, `usecases`, `screens`, `widgets`, `providers`.
+* [ ] Configure core dependencies: `GoRouter`, `Riverpod`, `cached_network_image`.
 
 ---
 
-## EPIC 2 — Visualizar Gnomos
+## EPIC 1 — Navigation
 
-### Historia 2.1 — Ver lista de habitantes
+### Story 1.1 — Configure Routes
 
-**Como** héroe
-**Quiero** ver todos los gnomos con su imagen y nombre
-**Para** saber con quién comerciar
+**As a** user
 
-#### Requisitos relacionados
+**I want to** navigate between the gnome list and the details screen
 
-* FR1 — Obtener datos desde el endpoint remoto
-* FR2 — Mostrar lista de gnomos con imagen y nombre
-* FR11 — Las imágenes deben cachearse
-* **NFR:** Offline parcial — Imágenes cacheadas
-* **NFR:** Performance — UI nunca debe bloquearse
+**In order to** explore the full information of each inhabitant.
 
-#### Tareas
+#### Related Requirements
 
-* [ ] Crear modelo `GnomeModel`
-* [ ] Crear entidad `Gnome`
-* [ ] Crear `GnomeRemoteDatasource`
-* [ ] Implementar `fetchGnomes()`
-* [ ] Crear `GnomeRepositoryImpl`
-* [ ] Crear `GetAllGnomesUseCase`
-* [ ] Crear `gnomeListProvider`
-* [ ] Crear `GnomeListScreen`
-* [ ] Crear widget `GnomeListItem`
-* [ ] Implementar estados: loading / error / data
-* [ ] Agregar pull-to-refresh
+* **FR3:** Enable navigation to details.
+* **NFR:** Responsiveness — Smooth transitions.
+
+#### Tasks
+
+* [ ] Configure `GoRouter`.
+* [ ] Routes: `/` (List), `/gnome/:id` (Details).
 
 ---
 
-### Historia 2.2 — Búsqueda y filtros
+## EPIC 2 — Gnome Visualization
 
-**Como** héroe
-**Quiero** buscar y filtrar gnomos por nombre, color de cabello, profesión, edad o altura
-**Para** encontrarlos rápido y combinar varios criterios
+### Story 2.1 — View Inhabitant List
 
-#### Requisitos relacionados
+**As a** hero
 
-* FR5 — Filtrar por color de cabello
-* FR6 — Filtrar por profesión
-* FR7 — Filtrar por rango de edad
-* FR8 — Filtrar por rango de altura
-* FR9 — Los filtros deben combinarse
-* FR10 — El usuario puede limpiar filtros
-* **NFR:** Performance — UI nunca debe bloquearse
+**I want to** see all gnomes with their images and names
 
-#### Tareas
+**In order to** identify whom to trade with.
 
-* [ ] Crear `searchQueryProvider`
-* [ ] Crear `filteredGnomeProvider`
-* [ ] Agregar SearchBar UI
-* [ ] Agregar UI para filtros (color, profesión, edad, altura)
-* [ ] Optimizar con debounce
+#### Related Requirements
+
+* **FR1:** Fetch data from remote endpoint.
+* **FR2:** Show gnome list with image and name.
+* **FR11:** Images must be cached.
+* **NFR:** Partial Offline — Cached images.
+* **NFR:** Performance — UI must never block.
+
+#### Tasks
+
+* [ ] Create `GnomeModel`.
+* [ ] Create `Gnome` entity.
+* [ ] Create `GnomeRemoteDatasource`.
+* [ ] Implement `fetchGnomes()`.
+* [ ] Create `GnomeRepositoryImpl`.
+* [ ] Create `GetAllGnomesUseCase`.
+* [ ] Create `gnomeListProvider`.
+* [ ] Create `GnomeListScreen`.
+* [ ] Create `GnomeListItem` widget.
+* [ ] Implement states: Loading / Error / Data.
+* [ ] Add pull-to-refresh functionality.
 
 ---
 
-## EPIC 3 — Detalle del Gnome
+### Story 2.2 — Search and Filters
 
-### Historia 3.1 — Ver información completa
+**As a** hero
 
-**Como** héroe
-**Quiero** ver toda la información de un gnome
-**Para** conocer sus características y relaciones
+**I want to** search and filter gnomes by name, hair color, profession, age, or height
 
-#### Requisitos relacionados
+**In order to** find them quickly by combining multiple criteria.
 
-* FR3 — Permitir navegación a detalle
-* FR4 — Mostrar profesiones y amigos
-* **NFR:** Responsividad — Transiciones suaves
+#### Related Requirements
 
-#### Tareas
+* **FR5 — FR8:** Filter by hair, profession, age, and height.
+* **FR9:** Combined filters.
+* **FR10:** Clear filters option.
+* **NFR:** Performance — UI must never block.
 
-* [ ] Crear `GnomeDetailScreen`
-* [ ] Pasar ID por navegación
-* [ ] Obtener gnome desde provider global
-* [ ] Mostrar: edad, peso, altura, color de cabello, profesiones, amigos
+#### Tasks
 
-### Historia 3.2 — Ver profesiones
+* [ ] Create `searchQueryProvider`.
+* [ ] Create `filteredGnomeProvider`.
+* [ ] Add SearchBar UI.
+* [ ] Add Filter UI (color, profession, age, height).
+* [ ] Optimize search with debounce.
 
-* [ ] Widget `ProfessionChip`
-* [ ] Diseño adaptable a múltiples profesiones
+---
 
-### Historia 3.3 — Ver amigos
+## EPIC 3 — Gnome Details
 
-* [ ] Resolver nombres a objetos Gnome
-* [ ] Lista de amigos clicable
-* [ ] Navegación recursiva a detalle
+### Story 3.1 — View Complete Information
+
+**As a** hero
+
+**I want to** see all the information of a specific gnome
+
+**In order to** learn about their traits and relationships.
+
+#### Related Requirements
+
+* **FR3:** Navigation to details.
+* **FR4:** Show professions and friends.
+* **NFR:** Responsiveness — Smooth transitions.
+
+#### Tasks
+
+* [ ] Create `GnomeDetailScreen`.
+* [ ] Pass ID via navigation.
+* [ ] Fetch gnome data from global provider.
+* [ ] Display: age, weight, height, hair color, professions, and friends.
+
+### Story 3.2 — View Professions
+
+* [ ] Create `ProfessionChip` widget.
+* [ ] Ensure adaptive layout for multiple professions.
+
+### Story 3.3 — View Friends
+
+* [ ] Map friend names to `Gnome` objects.
+* [ ] Create clickable friends list.
+* [ ] Enable recursive navigation to friend details.
 
 ---
 
 ## EPIC 4 — UX & Performance
 
-### Historia 4.1 — Cache de imágenes
+### Story 4.1 — Image Caching
 
-* [ ] Integrar `cached_network_image`
-* [ ] Placeholder
-* [ ] Error widget
-* **NFR:** Offline parcial — Imágenes cacheadas
+* [ ] Integrate `cached_network_image`.
+* [ ] Implement placeholders and error widgets.
+* **NFR:** Partial Offline — Cached images.
 
-### Historia 4.2 — UI no bloqueante
+### Story 4.2 — Non-blocking UI
 
-* [ ] Usar `FutureProvider`
-* [ ] Evitar `setState`
-* [ ] Skeleton loaders
-* **NFR:** Performance — UI nunca debe bloquearse
+* [ ] Use `FutureProvider` for async data.
+* [ ] Minimize `setState` usage via Riverpod.
+* [ ] Add Skeleton loaders for better perceived performance.
 
-### Historia 4.3 — Manejo de errores
+### Story 4.3 — Error Handling
 
-* [ ] Crear `Failure` base
-* [ ] Mapear errores de red
-* [ ] Retry button
-* **NFR:** Errores — Mostrar error amigable y retry
+* [ ] Create base `Failure` class.
+* [ ] Map network errors (DioException).
+* [ ] Implement a "Retry" button.
+* **NFR:** Errors — Display user-friendly error messages.
 
 ---
 
-## EPIC 5 — Arquitectura limpia
+## EPIC 5 — Clean Architecture
 
-### Historia 5.1 — Separación de capas
+### Story 5.1 — Layer Separation
 
-* [ ] Model ↔ Entity mapper
-* [ ] Repository abstraction
-* [ ] UseCases sin dependencia de Flutter
-* **NFR:** Arquitectura — Separación en capas
-* **NFR:** Escalabilidad — Feature-first
+* [ ] Implement Model ↔ Entity mappers.
+* [ ] Ensure Repositories use abstractions.
+* [ ] Keep UseCases independent of Flutter/UI.
+* **NFR:** Architecture — Separation of concerns.
 
-### Historia 5.2 — State Management
+### Story 5.2 — State Management
 
-* [ ] Riverpod providers: gnomeListProvider, selectedGnomeProvider, searchProvider
-* **NFR:** Estado — Riverpod obligatorio
-
----
-
-## Tabla de Requisitos Funcionales (FR) ↔ Historias
-
-| ID   | Requisito                                          | Historia(s) relacionada(s) |
-| ---- | -------------------------------------------------- | -------------------------- |
-| FR1  | La app debe obtener datos desde el endpoint remoto | 2.1                        |
-| FR2  | Mostrar lista de gnomos con imagen, nombre         | 2.1                        |
-| FR3  | Permitir navegación a detalle                      | 1.1, 3.1                   |
-| FR4  | Mostrar profesiones y amigos                       | 3.1, 3.2, 3.3              |
-| FR5  | Permitir filtrar por color de cabello              | 2.2                        |
-| FR6  | Permitir filtrar por profesión                     | 2.2                        |
-| FR7  | Permitir filtrar por rango de edad                 | 2.2                        |
-| FR8  | Permitir filtrar por rango de altura               | 2.2                        |
-| FR9  | Los filtros deben combinarse                       | 2.2                        |
-| FR10 | El usuario puede limpiar filtros                   | 2.2                        |
-| FR11 | Las imágenes deben cachearse                       | 2.1, 4.1                   |
+* [ ] Organize Riverpod providers: `gnomeListProvider`, `selectedGnomeProvider`, `searchProvider`.
+* **NFR:** State — Riverpod mandatory.
 
 ---
 
-## Tabla de Requisitos No Funcionales (NFR) ↔ Historias
+## Functional Requirements (FR) ↔ Stories Mapping
 
-| Categoría       | Requisito                      | Historia(s) relacionada(s) |
-| --------------- | ------------------------------ | -------------------------- |
-| Performance     | UI nunca debe bloquearse       | 2.1, 2.2, 4.2              |
-| Responsividad   | Transiciones suaves            | 1.1, 3.1                   |
-| Arquitectura    | Separación en capas            | 0.1, 5.1                   |
-| Escalabilidad   | Feature-first                  | 0.1, 5.1                   |
-| Estado          | Riverpod obligatorio           | 5.2                        |
-| Errores         | Mostrar error amigable y retry | 4.3                        |
-| Offline parcial | Imágenes cacheadas             | 2.1, 4.1                   |
+| ID | Requirement | Related Story(ies) |
+| --- | --- | --- |
+| FR1 | Fetch data from remote endpoint | 2.1 |
+| FR2 | Show gnome list with image/name | 2.1 |
+| FR3 | Enable navigation to details | 1.1, 3.1 |
+| FR4 | Show professions and friends | 3.1, 3.2, 3.3 |
+| FR5 | Filter by hair color | 2.2 |
+| FR6 | Filter by profession | 2.2 |
+| FR7 | Filter by age range | 2.2 |
+| FR8 | Filter by height range | 2.2 |
+| FR9 | Combined filters | 2.2 |
+| FR10 | Clear filters | 2.2 |
+| FR11 | Image caching | 2.1, 4.1 |
+
+---
+
+## Non-Functional Requirements (NFR) ↔ Stories Mapping
+
+| Category | Requirement | Related Story(ies) |
+| --- | --- | --- |
+| Performance | UI must never block | 2.1, 2.2, 4.2 |
+| Responsiveness | Smooth transitions | 1.1, 3.1 |
+| Architecture | Layer separation | 0.1, 5.1 |
+| Scalability | Feature-first approach | 0.1, 5.1 |
+| State | Mandatory Riverpod | 5.2 |
+| Errors | Friendly error + Retry | 4.3 |
+| Partial Offline | Cached images | 2.1, 4.1 |

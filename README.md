@@ -7,7 +7,7 @@ A Flutter mobile application developed for the **KAVAK** team. This tool allows 
 To understand the technical decisions and workflow, please refer to the following documents:
 
 * [Engineering Requirements Document (ERD)](docs/erd.md) – *In-depth technical details on architecture and design decisions.*
-* [User Stories and Requirements](docs/plan.md.md) – *Defined needs and acceptance criteria.*
+* [User Stories and Requirements](docs/plan.md) – *Defined needs and acceptance criteria.*
 
 ---
 
