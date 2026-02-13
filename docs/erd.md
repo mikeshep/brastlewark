@@ -1,99 +1,101 @@
-
-
 # Engineering Requirements Document (ERD)
 
-**Proyecto:** Brastlewark Gnome Browser  
-**Plataforma:** Flutter (iOS & Android)  
-**Duración estimada:** 6–8 horas  
-**Objetivo:** Permitir a los usuarios explorar y filtrar habitantes de Brastlewark de forma rápida y simple.
+**Project:** Brastlewark Gnome Browser
+
+**Platform:** Flutter (iOS & Android)
+
+**Estimated Duration:** 6–8 hours
+
+**Objective:** Enable users to explore and filter Brastlewark inhabitants quickly and simply.
 
 ---
 
-## 1. Objetivo del Sistema
+## 1. System Objective
 
-Desarrollar una app móvil que consuma datos de un censo de gnomos y permita:
+Develop a mobile application that consumes census data for gnomes, allowing users to:
 
-* Explorar habitantes
-* Ver detalles
-* Filtrar por atributos relevantes
-* Mantener UI fluida incluso con red lenta
-
----
-
-## 2. Usuarios
-
-**Usuario final:** Héroes aventureros que llegan a Brastlewark  
-**Contexto de uso:** 
-* Están en medio de misiones
-* Tienen poco tiempo y atención
-* Necesitan decisiones rápidas
+* Browse inhabitants.
+* View detailed profiles.
+* Filter by relevant attributes.
+* Maintain a fluid UI even under slow network conditions.
 
 ---
 
-## 3. Alcance
+## 2. Users
 
-### ✔ Incluido
+**End User:** Adventurous heroes arriving at Brastlewark.
 
-* Lista de gnomos
-* Pantalla de detalle
-* Filtros avanzados
-* Cache de imágenes
-* Manejo de errores
-* Arquitectura limpia
+**Usage Context:** * In the middle of active missions.
 
-### ❌ No incluido
-
-* Persistencia local de datos
-* Login
-* Backend propio
-* Edición de datos
+* Limited time and attention span.
+* Need for rapid decision-making.
 
 ---
 
-## 4. Requisitos Funcionales
+## 3. Scope
 
-| ID   | Requisito                                              |
-| ---- | ------------------------------------------------------ |
-| FR1  | La app debe obtener datos desde el endpoint remoto     |
-| FR2  | Mostrar lista de gnomos con imagen, nombre             |
-| FR3  | Permitir navegación a detalle                          |
-| FR4  | Mostrar profesiones y amigos                           |
-| FR5  | Permitir filtrar por color de cabello                  |
-| FR6  | Permitir filtrar por profesión                         |
-| FR7  | Permitir filtrar por rango de edad                     |
-| FR8  | Permitir filtrar por rango de altura                   |
-| FR9  | Los filtros deben combinarse                           |
-| FR10 | El usuario puede limpiar filtros                       |
-| FR11 | Las imágenes deben cachearse                           |
+### ✔ In-Scope
 
----
+* Inhabitant list.
+* Detailed information screen.
+* Advanced filtering system.
+* Image caching.
+* Robust error handling.
+* Clean Architecture implementation.
 
-## 5. Requisitos No Funcionales
+### ❌ Out-of-Scope
 
-| Categoría       | Requisito                      |
-| --------------- | ------------------------------ |
-| Performance     | UI nunca debe bloquearse       |
-| Responsividad   | Transiciones suaves            |
-| Arquitectura    | Separación en capas            |
-| Escalabilidad   | Feature-first                  |
-| Estado          | Riverpod obligatorio           |
-| Errores         | Mostrar error amigable y retry |
-| Offline parcial | Imágenes cacheadas             |
+* Local data persistence (database).
+* User Authentication/Login.
+* Custom Backend.
+* Data editing/CRUD operations.
 
 ---
 
-## 6. Arquitectura
+## 4. Functional Requirements
 
-Patrón: **Clean Architecture + Riverpod**
+| ID | Requirement |
+| --- | --- |
+| FR1 | The app must fetch data from the remote endpoint. |
+| FR2 | Display a list of gnomes including image and name. |
+| FR3 | Enable navigation to a detailed view. |
+| FR4 | Display professions and friends list. |
+| FR5 | Filter by hair color. |
+| FR6 | Filter by profession. |
+| FR7 | Filter by age range. |
+| FR8 | Filter by height range. |
+| FR9 | Filters must be combinable (logical AND). |
+| FR10 | User must be able to clear all filters. |
+| FR11 | Images must be cached for performance. |
 
-Capas:
+---
 
-* Presentation
-* Domain
-* Data
-* Core
+## 5. Non-Functional Requirements
 
-```
+| Category | Requirement |
+| --- | --- |
+| Performance | UI thread must never be blocked. |
+| Responsiveness | Smooth transitions and "snappy" feel. |
+| Architecture | Strict layer separation. |
+| Scalability | Feature-first folder structure. |
+| State Mgmt | Riverpod as the mandatory state manager. |
+| Error Handling | User-friendly error screens with retry logic. |
+| Offline Partial | Cached images available without connection. |
+
+---
+
+## 6. Architecture
+
+**Pattern:** Clean Architecture + Riverpod
+
+**Layers:**
+
+* **Presentation:** UI, Widgets, and Providers.
+* **Domain:** Business logic, Entities, and Use Case definitions.
+* **Data:** Repositories implementations, Models (JSON parsing), and Datasources.
+* **Core:** Common utilities, network configurations, and error types.
+
+```text
 lib/
 │
 ├── core/
@@ -116,193 +118,100 @@ lib/
 │       ├── providers/
 │       ├── screens/
 │       └── widgets/
-``` 
-
-
-Separación estricta de responsabilidades.
-
----
-
-## 7. Flujo de Datos
-
-1. UI solicita lista
-2. Provider llama UseCase
-3. UseCase llama Repository
-4. Repository llama Datasource
-5. API responde
-6. Mapper transforma
-7. Provider notifica UI
-
----
-
-## 8. Sistema de Filtros
-
-| Filtro     | Tipo         |
-| ---------- | ------------ |
-| Hair Color | Multi select |
-| Profession | Multi select |
-| Age        | Range        |
-| Height     | Range        |
-
-Se aplica en memoria, sin nueva llamada de red.
-
----
-
-## 9. Manejo de Estado
-
-* FutureProvider → carga datos
-* StateNotifier → filtros
-* Provider derivado → lista filtrada
-
----
-
-## 10. Manejo de Errores
-
-| Escenario    | Solución               |
-| ------------ | ---------------------- |
-| Sin internet | Pantalla error + retry |
-| Timeout      | Retry automático       |
-| Imagen falla | Placeholder            |
-
----
-
-## 11. UX
-
-* Lista simple
-* Card por gnomo
-* Bottom sheet de filtros
-* Feedback visual de carga
-
----
-
-## 12. Dependencias
-
-| Librería             | Uso        |
-| -------------------- | ---------- |
-| flutter_riverpod     | estado     |
-| dio/http             | red        |
-| cached_network_image | imágenes   |
-| go_router            | navegación |
-
----
-
-## 13. Riesgos
-
-| Riesgo             | Mitigación             |
-| ------------------ | ---------------------- |
-| JSON inconsistente | Modelos robustos       |
-| Imágenes pesadas   | Cache                  |
-| Filtros lentos     | Computación en memoria |
-
----
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-## 14. Criterios de Aceptación
-
-* La app carga datos correctamente
-* Filtros funcionan combinados
-* Navegación fluida
-* Arquitectura separada
-* Código legible
-
-
-
-# 1. Modelo de Datos
-
-## Entidades principales
-
-### **Gnome**
-
-| Campo        | Tipo   | Notas         |
-| ------------ | ------ | ------------- |
-| id           | int    | PK            |
-| name         | string |               |
-| age          | int    |               |
-| weight       | double |               |
-| height       | double |               |
-| hairColor    | string |               |
-| thumbnailUrl | string | imagen remota |
-
----
-
-### **Profession**
-
-| Campo | Tipo       |
-| ----- | ---------- |
-| id    | int (auto) |
-| name  | string     |
-
-**Relación:**
-🧙 Gnome **N:M** Profession
-Un gnomo puede tener varios trabajos.
-
----
-
-### **Friendship**
-
-| Campo         | Tipo |
-| ------------- | ---- |
-| gnomeId       | int  |
-| friendGnomeId | int  |
-
-**Relación:**
-🧙 Gnome **N:M** Gnome (self relationship)
-Puede no tener amigos.
-
----
-
-## 🔗 Relaciones finales
 
 ```
-Gnome 1---< GnomeProfession >---1 Profession
-Gnome 1---< Friendship >---1 Gnome
-```
-
-> ⚠️ El JSON trae strings para profesiones y amigos por nombre, pero en la app los normalizamos como entidades.
 
 ---
 
+## 7. Data Flow
+
+1. **UI** requests the list.
+2. **Provider** calls the **UseCase**.
+3. **UseCase** calls the **Repository**.
+4. **Repository** calls the **Datasource**.
+5. **API** responds with raw data.
+6. **Mappers** transform Models into Entities.
+7. **Provider** updates and notifies the **UI**.
 
 ---
 
-### Flujo de datos
+## 8. Filtering System
 
-```
-UI → Riverpod Provider → UseCase → Repository → RemoteDatasource → API
-``` 
+| Filter | Type |
+| --- | --- |
+| Hair Color | Multi-select |
+| Profession | Multi-select |
+| Age | Range Slider |
+| Height | Range Slider |
+
+*Note: Filters are applied in-memory to ensure instant feedback without additional network calls.*
 
 ---
+
+## 9. State Management
+
+* **FutureProvider:** Handles initial data fetching and loading states.
+* **StateProvider/Notifier:** Manages the current filter state.
+* **Derived Provider (computed):** Returns the filtered list by combining the data and filter states.
+
+---
+
+## 10. Error Handling
+
+| Scenario | Solution |
+| --- | --- |
+| No Internet | Error screen + Retry button. |
+| Request Timeout | Automatic retry or friendly warning. |
+| Image Load Failure | Display local placeholder. |
+
+---
+
+## 11. UX Design
+
+* Simple, high-contrast list.
+* Informative cards per gnome.
+* Filter system accessible via Bottom Sheet.
+* Visual feedback (shimmers or loaders) during data transit.
+
+---
+
+## 12. Key Dependencies
+
+| Library | Use Case |
+| --- | --- |
+| `flutter_riverpod` | State management |
+| `dio` | HTTP networking |
+| `cached_network_image` | Image persistence/performance |
+| `go_router` | Declarative navigation |
+| `fpdart` | Functional error handling |
+
+---
+
+## 13. Data Model
+
+### **Gnome Entity**
+
+| Field | Type | Notes |
+| --- | --- | --- |
+| id | int | Primary Key |
+| name | string |  |
+| age | int |  |
+| weight | double |  |
+| height | double |  |
+| hairColor | string |  |
+| thumbnailUrl | string | Remote image URL |
+
+### **Relationships**
+
+* **Profession:** M:N (A gnome can have multiple jobs).
+* **Friendship:** M:N (Self-relationship; a gnome can have multiple gnome friends).
+
+---
+
+## 14. Acceptance Criteria
+
+* Data loads correctly from the provided URL.
+* Combined filters work as expected.
+* Smooth navigation between screens.
+* Architecture remains decoupled and testable.
+* Code is clean and well-documented.
