@@ -42,7 +42,7 @@ final routerProvider = Provider<GoRouter>((ref) {
               GoRoute(
                 path: AppConstants.homeRoute,
                 name: 'home',
-                builder: (context, state) => const HomeScreen(),
+                builder: (context, state) => const GnomesScreen(),
               ),
             ],
           ),

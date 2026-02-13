@@ -1,0 +1,26 @@
+{
+  "@@locale": "es",
+  "appTitle": "Brastlewark",
+  "welcomeMessage": "Bienvenido a Brastlewark",
+  "home": "Inicio",
+  "settings": "Configuraciones",
+  "searchGnomes": "Buscar gnomos por nombre...",
+  "gnomesTitle": "Brastlewark",
+  "friends": "Amigos",
+  "filter": "Filtro",
+  "filterGnomes": "Filtrar Gnomos",
+  "hairColor": "Color de Pelo",
+  "professions": "Profesiones",
+  "age": "Edad",
+  "height": "Altura",
+  "weight": "Peso",
+  "apply": "Aplicar",
+  "reset": "Reiniciar",
+  "clearFilters": "Limpiar Filtros",
+  "activeFilters": "Filtros Activos",
+  "noResults": "No se encontraron gnomos",
+  "retry": "Reintentar",
+  "loading": "Cargando...",
+  "error": "Error"
+}
+

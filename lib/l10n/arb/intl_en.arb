@@ -1,0 +1,91 @@
+{
+  "@@locale": "en",
+  "appTitle": "Brastlewark",
+  "@appTitle": {
+    "description": "The title of the application"
+  },
+  "welcomeMessage": "Welcome to Brastlewark",
+  "@welcomeMessage": {
+    "description": "The welcome message displayed on the home screen"
+  },
+  "home": "Home",
+  "@home": {
+    "description": "Label for the home tab or button"
+  },
+  "settings": "Settings",
+  "@settings": {
+    "description": "Label for the settings tab or button"
+  },
+  "searchGnomes": "Search gnomes by name...",
+  "@searchGnomes": {
+    "description": "Placeholder text for gnomes search field"
+  },
+  "gnomesTitle": "Brastlewark",
+  "@gnomesTitle": {
+    "description": "Title for the gnomes list screen"
+  },
+  "friends": "Friends",
+  "@friends": {
+    "description": "Label for friends section"
+  },
+  "filter": "Filter",
+  "@filter": {
+    "description": "Label for filter button"
+  },
+  "filterGnomes": "Filter Gnomes",
+  "@filterGnomes": {
+    "description": "Title for filter screen"
+  },
+  "hairColor": "Hair Color",
+  "@hairColor": {
+    "description": "Label for hair color filter"
+  },
+  "professions": "Professions",
+  "@professions": {
+    "description": "Label for professions filter"
+  },
+  "age": "Age",
+  "@age": {
+    "description": "Label for age filter"
+  },
+  "height": "Height",
+  "@height": {
+    "description": "Label for height filter"
+  },
+  "weight": "Weight",
+  "@weight": {
+    "description": "Label for weight filter"
+  },
+  "apply": "Apply",
+  "@apply": {
+    "description": "Label for apply button"
+  },
+  "reset": "Reset",
+  "@reset": {
+    "description": "Label for reset button"
+  },
+  "clearFilters": "Clear Filters",
+  "@clearFilters": {
+    "description": "Label for clear filters button"
+  },
+  "activeFilters": "Active Filters",
+  "@activeFilters": {
+    "description": "Label for active filters section"
+  },
+  "noResults": "No gnomes found",
+  "@noResults": {
+    "description": "Message when no gnomes match the search/filters"
+  },
+  "retry": "Retry",
+  "@retry": {
+    "description": "Label for retry button"
+  },
+  "loading": "Loading...",
+  "@loading": {
+    "description": "Message shown while loading"
+  },
+  "error": "Error",
+  "@error": {
+    "description": "Label for error messages"
+  }
+}

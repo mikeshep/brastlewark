@@ -1,0 +1,26 @@
+{
+  "@@locale": "de",
+  "appTitle": "Brastlewark",
+  "welcomeMessage": "Willkommen bei Brastlewark",
+  "home": "Startseite",
+  "settings": "Einstellungen",
+  "searchGnomes": "Zwerge nach Namen durchsuchen...",
+  "gnomesTitle": "Brastlewark",
+  "friends": "Freunde",
+  "filter": "Filter",
+  "filterGnomes": "Zwerge filtern",
+  "hairColor": "Haarfarbe",
+  "professions": "Berufe",
+  "age": "Alter",
+  "height": "Höhe",
+  "weight": "Gewicht",
+  "apply": "Anwenden",
+  "reset": "Zurücksetzen",
+  "clearFilters": "Filter löschen",
+  "activeFilters": "Aktive Filter",
+  "noResults": "Keine Zwerge gefunden",
+  "retry": "Erneut versuchen",
+  "loading": "Lädt...",
+  "error": "Fehler"
+}
+

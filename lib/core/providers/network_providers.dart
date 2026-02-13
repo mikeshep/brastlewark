@@ -1,4 +1,6 @@
+import 'package:brastlewark/core/network/api_client.dart';
 import 'package:dio/dio.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 import '../network/interceptors/retry_interceptor.dart';
 import '../constants/app_constants.dart';
@@ -32,3 +34,9 @@ Dio dio(Ref ref) {
 
   return dio;
 }
+
+/// Dio HTTP client provider
+
+final apiClientProvider = Provider<ApiClient>((ref) {
+  return ApiClient(ref.watch(dioProvider));
+});
